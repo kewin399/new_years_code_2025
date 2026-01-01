@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>New Year New Us? :DDDD</title>
+  
+
+
+
+<script>
+  function startTyping() {
+    const el = document.getElementById("typewriter");
+    const text = el.textContent;
+    el.textContent = "";
+
+    let index = 0;
+
+    const typing = setInterval(() => {
+      if (index < text.length) {
+        el.textContent += text.charAt(index);
+        index++;
+      } else {
+        clearInterval(typing);
+      }
+    }, 50);
+  }
+
+  // Start typing when page loads
+  window.addEventListener("load", () => {
+    setTimeout(startTyping, 300); // slight delay for smoothness
+  });
+</script>
+
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      font-family: 'Times New Roman', Times, serif;
+      color: white;
+      overflow: hidden;
+    }
+    .typewriter {
+      visibility: hidden;
+    }
+    
+    #color-bg {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      z-index: -2;
+      transition: opacity 2s ease;
+    }
+
+    #bg-video {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 2s ease;
+      z-index: -1;
+    }
+    /* ===== Letter Animation ===== */
+    .letter {
+    font-family: "Georgia", serif;
+    background:white;
+    color: #2b2b2b;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    max-width: 650px;
+    width: 100%;
+    transform-origin: top;
+    transform: scaleY(0);
+    opacity: 0;
+    }
+
+    .letter.open {
+    animation: unfoldLetter 1.6s ease forwards;
+    }
+
+    @keyframes unfoldLetter {
+    0% {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+    }
+
+    /* Make letter text softer */
+    .letter h1 {
+    color: #8b0000;
+    margin-bottom: 20px;
+    }
+
+    .letter p {
+    color: #333;
+    }
+  .letter-image {
+    width: 100%; /* makes it responsive */
+    max-width: 500px; /* limits size */
+    height: auto; /* keeps aspect ratio */
+    border-radius: 8px; /* optional rounded corners */
+  }
+    .page {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 40px 60px;
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
+      max-width: 700px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #8b0000;
+      color: black;
+      margin-top: 25px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background-color: #3f0000;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+
+  <div id="color-bg"></div>
+<video muted loop playsinline id="bg-video">
+  <source src ="1741279-hd_1920_1080_30fps.mp4" type="video/mp4">
+</video>
+
+<audio id="bg-music" loop>
+  <source src="FogAsABoolLetAudio.m4a" type="audio/mpeg">
+  </audio>
+
+<audio id="yay-sound">
+  <source src="children-saying-yay-praise-and-worship-jesus-299607.mp3" type="audio/mpeg">
+  </audio>
+
+
+  <!-- PAGE 1 -->
+   <div class="page active" id=page1>
+    <div class="container">
+      <h1 id="title1">Hey lol</h1>
+      <button onclick="goToPage(2)">Next Page→</button>
+    </div>
+  </div>
+  
+  <!-- PAGE 2-->
+  <div class="page" id="page2">
+    <div class="container">
+      <h1 id="title2" class="typewriter">Bro</h1>
+      <p id="line2" class="typewriter">
+        I can't believe you gifted a github repository to me...... YOU'RE SO NERDY AHAHAHAH.
+      </p>
+      <button onclick="goToPage(3)">Next Page→</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3-->
+  <div class="page" id="page3">
+    <div class="container">
+      <h1 id="title3" class="typewriter">And...... That was a really amazing gift for christmas tbh :D</h1>
+      <button onclick="goToPage(4)">Next Page→</button>
+    </div>
+  </div>
+
+  <!-- PAGE 4-->
+  <div class="page" id="page4">
+    <div class="container">
+      <h1 id="title4" class="typewriter">I really love that you put in the effort to make something fun and creative.</h1>
+      <button onclick="goToPage(5)">Next Page→</button>
+    </div>
+  </div>
+
+  <!-- PAGE 5-->
+  <div class="page" id="page5">
+    <div class="container">
+      <h1 id="title5" class="typewriter">I WANTED TO DO THAT FIRST THO. 😠😠😠😠😠😠😠😠😠😠😠😠😠😠😠</h1>
+      <button onclick="goToPage(6)">Next Page→</button>
+    </div>
+  </div>
+
+  <!-- PAGE 6-->
+  <div class="page" id="page6">
+    <div class="container">
+      <h1 id="title6" class="typewriter">So..............................................</h1>
+      <button onclick="goToPage(7)">Next Page→</button>
+    </div>
+  </div>
+  <!-- PAGE 7-->
+  <div class="page" id="page7">
+    <div class="container">
+      <h1 id="title7" class="typewriter">ITS MY TURN. 😈😈😈</h1>
+      <button onclick="goToPage(8)">Next Page→</button>
+    </div>
+  </div>
+  <!-- PAGE 8-->
+  <div class="page" id="page8">
+    <div class="container">
+      <h1 id="title8" class="typewriter">Karina</h1>
+      <button onclick="goToPage(9)">Next Page→</button>
+    </div>
+  </div>
+  <!-- PAGE 9-->
+  <div class="page" id="page9">
+    <div class="container">
+      <h1 id="title9" class="typewriter">I just wanted to say........</h1>
+      <button onclick="startMusic()">Next Page→</button>
+      <script>
+      function startMusic() {
+        const music = document.getElementById("bg-music");
+        music.volume = 1;
+        music.play();
+
+        goToPage(10);
+
+      }
+    </script>
+    </div>
+  </div>
+
+  <!-- PAGE 10-->
+  <div class="page" id="page10">
+    <div class="container">
+      <h1 id="title10pt1" class="typewriter">QUEUE.</h1>
+      <h1 id="title10pt2" class="typewriter">MAH.</h1>
+      <h1 id="title10pt3" class="typewriter">MUSIC.</h1>
+      <button onclick="goToPage(11)">Click Next Page if you hear the music→</button>
+    </div>
+  </div>
+
+    <!-- PAGE 11-->
+  <div class="page" id="page11">
+    <div class="container">
+      <h1 id="title11" class="typewriter">Yea i know how to play music too lil vro.</h1>
+      <button onclick="goToPage(12)">Next Page→</button>
+    </div>
+  </div>
+
+    <!-- PAGE 12-->
+  <div class="page" id="page12">
+    <div class="container">
+      <h1 id="title12" class="typewriter">So...... are you ready?</h1>
+      <button onclick="goToPage(13)">Next Page→</button>
+    </div>
+  </div>
+
+    <!-- PAGE 13-->
+  <div class="page" id="page13">
+    <div class="container">
+      <h1 id="title13" class="typewriter">I hope you are......... Here goes nothing.........</h1>
+      <button onclick="goToPage(14)">Next Page→</button>
+    </div>
+  </div>
+
+    <!-- PAGE 14-->
+  <div class="page" id="page14">
+    <div class="container">
+      <h1 id="title14" class="typewriter">Karina</h1>
+      <button onclick="goToPage(15)">Next Page→</button>
+    </div>
+  </div>
+
+    <!-- PAGE 15-->
+  <div class="page" id="page15">
+    <div class="container">
+      <h1 id="title15" class="typewriter">I just wanted to say..............</h1>
+      <button onclick="startYay()">Next Page→</button>
+      <script>
+        function startYay() {
+          setTimeout(() => {          const music = document.getElementById("yay-sound");
+          music.volume = 0.03;
+          music.play();}), 500;
+          
+          goToPage(16);
+
+        }
+      </script>
+    </div>
+  </div>
+
+  <!-- PAGE 16 -->
+  <div class="page" id="page16">
+    <div class="container">
+      <h1 id="title16">🎆 HAPPY NEW YEAR!!! 🎆</h1>
+      <button onclick="startVid()">Next Page→</button>
+      <script>
+        function startVid() {
+          const colorBg = document.getElementById("color-bg");
+          const videoBg = document.getElementById("bg-video");
+
+          // Fade out color
+          colorBg.style.opacity = "0";
+          
+          // Fade in video
+          videoBg.style.opacity = "1";
+          
+          videoBg.play();
+
+          goToPage(17);
+
+        }
+      </script>
+    </div>
+  </div>
+
+    <!-- PAGE 17 -->
+    <div class="page" id="page17">
+    <div class="container">
+        
+        <div class="letter" id="letterBox17">
+        <h1>A Letter for You</h1>
+        <p>
+          Dear Karina,
+            <br><br><br>
+            As the year comes to an end, I want to tell you how I feel. I don't think you realize how often you live in my thoughts. You slip into my quiet moments, my smiles, even the pauses between my breaths.
+            <br><br>
+            Mi vida, my beautiful soul, the one my heart seems to recognize without needing reason. When I think of you, it feels like home... safe, warm, and unmistakenably right.
+            <br><br>
+            Mi preciosa, you carry a light that reaches me even on days when I feel dim, and just the thought of you brings me ease.
+            <br><br>
+            Mi reina, I cherish you more deeply than words can fully hold. You are my treasure, my favorite hello, my hardest goodbye.
+        </p>
+        </div>
+
+        <button onclick="goToPage(18)">Press for the 2nd page</button>
+    </div>
+    </div>
+    <!-- PAGE 18 -->
+
+    <div class="page" id="page18">
+    <div class="container">
+        
+        <div class="letter" id="letterBox18">
+        <h1>There's More</h1>
+        <p>
+          <br>
+            My love, we've had our ups and downs, haven't we? There have been moments of joy so bright I could hardly breathe, and times when challenges test us, feeling unsure.
+            I know sometimes doubts or insecurities creep in. I certainly have mines, and that's okay. 
+            <br><br>
+            If you have any insecurities remaining, just know, I love every part of you. I love how bee-utiful (haha get it...) you are. aight that wasn't funny. i know. I love it when you have to deal with my unfunny ass jokes.
+            <br><br>
+            You burp all the time in front of me and its awesome. You're so freaking smart, which is something I really admire. You are willing to communicate to work things out. You're strong for that.
+            <br><br>
+            You love to eat food and I get so happy when it's with me. I love when we cuddle. I love it when you call me "baby" or "babe". I love it when we call. I can never get tired of you.
+        </div>
+
+        <button onclick="goToPage(19)">Press for the 3rd page</button>
+    </div>
+    </div>
+            
+            
+            
+    <!-- PAGE 19 -->
+    <div class="page" id="page19">
+    <div class="container">
+        
+        <div class="letter" id="letterBox19">
+        <h1>Even More</h1>
+        <p>
+            I hope this year brings you happiness, growth, and everything
+            you deserve. No matter where life takes us, I am thankful for the
+            moments we have shared and the ones still waiting ahead.
+            <br><br>
+            If I could my love, I would wrap all my affection around you, and let you feel how adored you are. Until then, let this letter be a quiet reminder,
+            <br>
+            You are loved beyond measure. You are chosen. And you are everything to me.
+            <br><br>
+            In the year ahead, I wish we find comfort in each other, even on the quiet days. I hope this year gives us more late nights, honest talks, and moments that feel like home.
+            May this year be kinder, gentler, and filled with more laughter than tears. I pray that God continues to bless us with His grace, guiding our hearts and deepening our love for one another
+            
+            <br><br>
+            Here’s to a year of warmth, honesty, and unforgettable memories. ❤️❤️❤️
+            <br><br>
+        </div>
+
+        <button onclick="goToPage(20)">Press for the 4th page</button>
+    </div>
+    </div>
+
+    <!-- PAGE 20 -->
+    <div class="page" id="page20">
+    <div class="container">
+        
+        <div class="letter" id="letterBox20">
+          <h1>I love you!</h1>
+          <img src="ckhrismass.jpg" alt="Us on december nights" class="letter-image" style="float: middle; margin-right: 20px;">
+        <p>
+            Yours,
+            <br>
+            - C
+        </p>
+        </div>
+
+        <button onclick="goToPage(1)">Press to start over lol</button>
+    </div>
+    </div>  
+
+
+<audio id="typing-sound" preload="auto">
+  <source src="keypress.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // ====== Unlock audio on first click (browser requirement)
+  document.body.addEventListener("click", () => {
+    const audio = document.getElementById("typing-sound");
+    audio.play().then(() => audio.pause());
+    const music = document.getElementById("bg-music");
+    music.play().then(() => music.pause());
+  }, { once: true });
+
+  // ====== Typewriter function with random pitch
+  function typeWriter(elementId, speed = 50) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+
+    const text = el.textContent;
+    el.textContent = "";
+    el.style.visibility = "visible";
+
+    let index = 0;
+    const typing = setInterval(() => {
+        if (index < text.length) {
+            el.textContent += text.charAt(index);
+
+            // Only play sound every 2 characters
+            if (index % 4 === 0) {
+              const audio = document.getElementById("typing-sound").cloneNode(true);
+              audio.playbackRate = 0.9 + Math.random() * 0.8;
+              audio.volume = 0.05;
+              audio.play();
+            }
+
+            index++;
+        } else {
+            clearInterval(typing);
+        }
+        }, speed);
+  }
+
+  // ====== Page switch function
+  function goToPage(pageNumber) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    const page = document.getElementById("page" + pageNumber);
+    page.classList.add("active");
+
+    // Trigger typing effects
+    if (pageNumber === 2) {
+      setTimeout(() => {
+      typeWriter("title2", 100);
+
+    // Start paragraph AFTER title finishes
+        setTimeout(() => {
+          typeWriter("line2", 35);
+        }, 600);
+      }, 300);
+    }
+
+    if (pageNumber === 3) {
+      setTimeout(() => {
+      typeWriter("title3", 35);
+        }, 300);
+    }
+
+    if (pageNumber === 4) {
+      setTimeout(() => {
+      typeWriter("title4", 35);
+        }, 300);
+    }
+
+    if (pageNumber === 5) {
+      setTimeout(() => {
+      typeWriter("title5", 35);
+        }, 300);
+    }
+
+    if (pageNumber === 6) {
+      setTimeout(() => {
+      typeWriter("title6", 35);
+      }, 300);
+    }
+    
+    if (pageNumber === 7) {
+      setTimeout(() => {
+      typeWriter("title7", 35);
+      }, 300);
+    }
+
+    if (pageNumber === 8) {
+      setTimeout(() => {
+      typeWriter("title8", 35);
+      }, 300);
+    }
+
+    if (pageNumber === 9) {
+      setTimeout(() => {
+      typeWriter("title9", 35);
+      }, 300);
+    }
+    
+    if (pageNumber === 10) {
+      setTimeout(() => {
+        
+        setTimeout(() => {
+        typeWriter("title10pt1", 100);
+
+          setTimeout(() => {
+            typeWriter("title10pt2", 35);
+            
+            setTimeout(() => {
+              typeWriter("title10pt3", 35);
+            }, 600);
+
+        }, 600);
+
+        }, 300);
+      }, 600);
+    }
+
+    if (pageNumber === 11) {
+      setTimeout(() => {
+      typeWriter("title11", 35);
+      }, 300);
+    }
+
+    if (pageNumber === 12) {
+      setTimeout(() => {
+      typeWriter("title12", 35);
+      }, 300);
+    }
+
+    if (pageNumber === 13) {
+      setTimeout(() => {
+      typeWriter("title13", 35);
+      }, 300);
+    }
+
+    if (pageNumber === 14) {
+      setTimeout(() => {
+      typeWriter("title14", 35);
+      }, 300);
+    }
+
+    if (pageNumber === 15) {
+      setTimeout(() => {
+      typeWriter("title15", 35);
+      }, 300);
+    }
+
+
+    // if (pageNumber === 17) {
+    //   setTimeout(() => {
+    //     const letter17 = document.getElementById("letterBox17");
+    //       letter17.classList.remove("open"); // reset if revisiting
+
+    //       setTimeout(() => {
+    //           letter17.classList.add("open");
+    //       }, 400);
+    //   // Delay to allow letter transition
+    //   }, 2000);
+    // }
+
+    // if (pageNumber === 18) {
+    //   setTimeout(() => {
+    //     const letter18 = document.getElementById("letterBox18");
+    //       letter18.classList.remove("open"); // reset if revisiting
+
+    //       setTimeout(() => {
+    //           letter18.classList.add("open");
+    //       }, 400);
+    //   // Delay to allow letter transition
+    //   }, 2000);
+    // }
+
+    if (pageNumber === 17) {
+  const letter17 = document.getElementById("letterBox17");
+  letter17.classList.remove("open");
+
+  setTimeout(() => {
+    letter17.classList.add("open");
+  }, 400);
+}
+
+if (pageNumber === 18) {
+  const letter18 = document.getElementById("letterBox18");
+  letter18.classList.remove("open");
+
+  setTimeout(() => {
+    letter18.classList.add("open");
+  }, 400);
+}
+
+if (pageNumber === 19) {
+  const letter19 = document.getElementById("letterBox19");
+  letter19.classList.remove("open");
+
+  setTimeout(() => {
+    letter19.classList.add("open");
+  }, 400);
+}
+
+if (pageNumber === 20) {
+  const letter20 = document.getElementById("letterBox20");
+  letter20.classList.remove("open");
+
+  setTimeout(() => {
+    letter20.classList.add("open");
+  }, 400);
+}
+
+  }
+
+
+  // ====== Page 11: start music and fade to video
+  function startMusicVid() {
+    const music = document.getElementById("bg-music");
+    const colorBg = document.getElementById("color-bg");
+    const videoBg = document.getElementById("bg-video");
+
+    music.volume = 0.5;
+    music.play();
+
+    // Fade background
+    colorBg.style.opacity = "0";
+    videoBg.style.opacity = "1";
+    videoBg.play();
+
+    goToPage(11);
+  }
+</script>
+
+</body>
+</html>
